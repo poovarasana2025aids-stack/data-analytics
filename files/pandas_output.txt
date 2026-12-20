@@ -1,0 +1,105 @@
+=== TASK 1: BASIC INFO ===
+Shape (rows, columns): (200, 10)
+
+First 5 rows:
+   order_id  customer_name order_date  ... unit_price total_price region
+0      1000    Caleb Davis 2025-01-31  ...       1197        2394   West
+1      1001  Misty Herrera 2025-05-05  ...       1509       13581  South
+2      1002      Rick Soto 2025-06-09  ...       1046        5230   East
+3      1003      Sean Haas 2025-02-27  ...        292        2920  South
+4      1004       Ann Hall 2025-06-01  ...        548        1096  North
+
+[5 rows x 10 columns]
+
+Info:
+<class 'pandas.DataFrame'>
+RangeIndex: 200 entries, 0 to 199
+Data columns (total 10 columns):
+ #   Column         Non-Null Count  Dtype         
+---  ------         --------------  -----         
+ 0   order_id       200 non-null    int64         
+ 1   customer_name  200 non-null    str           
+ 2   order_date     200 non-null    datetime64[us]
+ 3   category       200 non-null    str           
+ 4   sub_category   200 non-null    str           
+ 5   product_name   200 non-null    str           
+ 6   quantity       200 non-null    int64         
+ 7   unit_price     200 non-null    int64         
+ 8   total_price    200 non-null    int64         
+ 9   region         200 non-null    str           
+dtypes: datetime64[us](1), int64(4), str(5)
+memory usage: 15.8 KB
+
+Summary statistics:
+          order_id           order_date    quantity   unit_price   total_price
+count   200.000000                  200  200.000000   200.000000    200.000000
+mean   1099.500000  2025-03-27 22:33:36    4.910000  2421.495000  12100.535000
+min    1000.000000  2024-12-24 00:00:00    1.000000    79.000000     79.000000
+25%    1049.750000  2025-02-14 00:00:00    2.000000  1120.000000   3060.000000
+50%    1099.500000  2025-03-28 12:00:00    5.000000  2373.500000   8912.000000
+75%    1149.250000  2025-05-09 00:00:00    7.000000  3541.750000  19350.750000
+max    1199.000000  2025-06-24 00:00:00   10.000000  4997.000000  47940.000000
+std      57.879185                  NaN    3.017853  1464.016187  10915.548067
+
+=== TASK 2: MISSING VALUES AND DUPLICATES ===
+Missing values per column:
+order_id         0
+customer_name    0
+order_date       0
+category         0
+sub_category     0
+product_name     0
+quantity         0
+unit_price       0
+total_price      0
+region           0
+dtype: int64
+Duplicate rows: 0
+Duplicate order_id values: 0
+Rows before: 200, after cleaning: 200
+Missing values after cleaning: 0
+Rows where total_price != quantity x unit_price: 0
+
+=== TASK 3: REVENUE BY CATEGORY ===
+             total_revenue  orders  avg_order_value  share_%
+category                                                    
+Furniture           714399      59         12108.46     29.5
+Grocery             672147      49         13717.29     27.8
+Electronics         549302      52         10563.50     22.7
+Clothing            484259      40         12106.48     20.0
+Grand total revenue: 2420107
+
+=== TASK 4: SORT BY MULTIPLE COLUMNS ===
+Category A-Z, then total_price high to low (top 10):
+ order_id       customer_name category region  total_price
+     1168       Megan Charles Clothing   West        44620
+     1059 Miss Rebecca Levine Clothing   East        28764
+     1157       Patricia Gill Clothing   East        27405
+     1180         Hailey Cobb Clothing   East        25710
+     1082         Kenneth Lee Clothing   West        24402
+     1042        David Norris Clothing  South        24115
+     1171     David Dominguez Clothing  South        23216
+     1128      Gregory Miller Clothing  South        22576
+     1062   Jessica Hernandez Clothing   East        22456
+     1099       Amanda Reeves Clothing  South        22095
+
+Region A-Z, then category A-Z, then quantity high to low (top 10):
+ order_id region category  quantity  total_price
+     1022   East Clothing        10        20560
+     1062   East Clothing         7        22456
+     1157   East Clothing         7        27405
+     1059   East Clothing         6        28764
+     1132   East Clothing         6         3090
+     1180   East Clothing         6        25710
+     1002   East Clothing         5         5230
+     1058   East Clothing         5         1015
+     1102   East Clothing         4         7456
+     1015   East Clothing         3         4677
+
+=== TASK 5: CORRELATION MATRIX ===
+             quantity  unit_price  total_price
+quantity        1.000       0.048        0.655
+unit_price      0.048       1.000        0.671
+total_price     0.655       0.671        1.000
+
+Saved: sales.csv, sales_clean.csv, correlation_matrix.png

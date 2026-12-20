@@ -1,0 +1,112 @@
+
+Q1. Orders over 20,000 from the West region, biggest first
+ order_id       customer_name    category  total_price
+     1019       Debbie Turner     Grocery        44990
+     1168       Megan Charles    Clothing        44620
+     1070      Patrick Watson   Furniture        37680
+     1114  Stephanie Martinez     Grocery        34576
+     1067         Lauren Hill Electronics        29192
+     1182       Shannon Brown Electronics        27564
+     1093    Kathleen Wilkins     Grocery        26874
+     1065    Garrett Guerrero   Furniture        25296
+     1082         Kenneth Lee    Clothing        24402
+     1074 Cassandra Wilkinson Electronics        21879
+     1007       Angela Rivera   Furniture        20797
+
+Q2. Revenue, order count and average order value by category
+   category  orders  total_revenue  avg_order_value
+  Furniture      59         714399         12108.46
+    Grocery      49         672147         13717.29
+Electronics      52         549302         10563.50
+   Clothing      40         484259         12106.48
+
+Q3. Revenue by region (HAVING keeps regions above 500,000)
+region  orders  total_revenue
+ South      66         808651
+  East      51         619250
+  West      43         599367
+
+Q4. Monthly revenue trend
+  month  orders  revenue
+2024-12       3    62504
+2025-01      35   424143
+2025-02      30   327627
+2025-03      36   567482
+2025-04      35   324322
+2025-05      31   410061
+2025-06      30   303968
+
+Q5. Top 10 customers by total spend
+     customer_name region  orders  total_spent
+     Lynn Garrison   East       1        47940
+     Debbie Turner   West       1        44990
+     Megan Charles   West       1        44620
+  Michelle Beltran   East       1        42471
+      Rick Sanford  South       1        41211
+    Patrick Watson   West       1        37680
+ Christopher Meyer   East       1        37320
+       Todd Barnes  North       1        36152
+Stephanie Martinez   West       1        34576
+ Kimberly Alvarado  North       1        31752
+
+Q6. Overall average order value
+ avg_order_value  smallest_order  largest_order
+        12100.53              79          47940
+
+Q7. Average order value by region
+region  avg_order_value
+  West         13938.77
+ South         12252.29
+  East         12142.16
+ North          9820.98
+
+Q8. Top 5 customers with their category (3-table JOIN)
+   customer_name region  category product_name  total_price
+   Lynn Garrison   East   Grocery  Snacks Wish        47940
+   Debbie Turner   West   Grocery  Snacks Some        44990
+   Megan Charles   West  Clothing   Jeans Card        44620
+Michelle Beltran   East Furniture      Desk Me        42471
+    Rick Sanford  South Furniture  Chair After        41211
+
+Q9. Revenue by category and sub-category using JOINs
+   category sub_category  orders  revenue
+    Grocery        Bread      14   244529
+  Furniture      Cabinet      18   225079
+  Furniture        Chair      19   209142
+Electronics       Laptop      14   201246
+  Furniture         Desk      12   187987
+    Grocery         Milk      12   185471
+    Grocery       Snacks      15   178504
+   Clothing        Shoes      12   178453
+
+Q10. LEFT JOIN: products that were never ordered (0 expected)
+(no rows)
+
+Q11. Orders above the overall average order value
+ orders_above_average
+                   81
+
+Q12. Highest-value order in each category (correlated subquery)
+   category  order_id    customer_name  total_price
+    Grocery      1125    Lynn Garrison        47940
+   Clothing      1168    Megan Charles        44620
+  Furniture      1160 Michelle Beltran        42471
+Electronics      1184        Gina Bush        31194
+
+Q13. Categories whose average order value beats the overall average
+ category  avg_order_value
+ Clothing         12106.48
+Furniture         12108.46
+  Grocery         13717.29
+
+Q14. Order size bands
+       order_size  orders  revenue  pct_of_revenue
+    1-Small (<5k)      74   177777             7.3
+2-Medium (5k-20k)      78   881062            36.4
+   3-Large (20k+)      48  1361268            56.2
+
+Q15. Customer tiers (CASE inside a subquery)
+    tier  customers
+Standard        134
+    Gold         54
+Platinum         12
